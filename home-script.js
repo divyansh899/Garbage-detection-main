@@ -195,8 +195,8 @@ function reportPothole() {
     navigator.geolocation.getCurrentPosition(
         position => {
             // Ask for pothole details
-            const severity = prompt('Rate pothole severity (low, medium, high):', 'medium');
-            const description = prompt('Describe the pothole:', '');
+            const severity = prompt('Rate Garbage  severity (low, medium, high):', 'medium');
+            const description = prompt('Describe the garbage dump:', '');
             
             if (severity !== null && description !== null) {
                 // Send pothole data to server
@@ -215,16 +215,16 @@ function reportPothole() {
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
-                        alert('Pothole reported successfully!');
+                        alert('Garbage dump reported successfully!');
                         // Refresh pothole list
                         fetchPotholes();
                     } else {
-                        alert(data.message || 'Failed to report pothole.');
+                        alert(data.message || 'Failed to report Garbage dump.');
                     }
                 })
                 .catch(error => {
-                    console.error('Error reporting pothole:', error);
-                    alert('An error occurred while reporting the pothole.');
+                    console.error('Error reporting Garbage:', error);
+                    alert('An error occurred while reporting the Garbage .');
                 });
             }
         },
@@ -266,7 +266,7 @@ document.addEventListener('DOMContentLoaded', function() {
     // Add report button to pothole feature box
     const potholeFeatureBox = document.querySelector('.feature-box:first-child');
     const reportButton = document.createElement('button');
-    reportButton.textContent = 'Report New Pothole';
+    reportButton.textContent = 'Report New Garbage dump';
     reportButton.style.marginTop = '10px';
     reportButton.style.backgroundColor = '#f44336';
     reportButton.onclick = reportPothole;

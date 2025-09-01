@@ -220,79 +220,9 @@ app.post('/api/potholes', async (req, res) => {
   }
 });
 
-// API: Get all traffic lights
-app.get('/api/traffic-lights', async (req, res) => {
-  try {
-    const trafficLights = await db.collection(collections.trafficLights).find({}).toArray();
-    res.json(trafficLights);
-  } catch (error) {
-    console.error('Error fetching traffic lights:', error);
-    res.status(500).json({ message: 'Error fetching traffic lights' });
-  }
-});
 
-// API: Report a new traffic light issue
-app.post('/api/traffic-lights', async (req, res) => {
-  try {
-    const { location, issueType, description, status } = req.body;
-    
-    // Validate required fields
-    if (!location || !issueType) {
-      return res.status(400).json({ message: 'Location and issue type are required' });
-    }
-    
-    const newTrafficLight = {
-      location,
-      issueType,
-      description: description || '',
-      status: status || 'reported',
-      reportedAt: new Date(),
-      updatedAt: new Date()
-    };
-    
-    const result = await db.collection(collections.trafficLights).insertOne(newTrafficLight);
-    res.status(201).json({ 
-      message: 'Traffic light issue reported successfully',
-      id: result.insertedId 
-    });
-  } catch (error) {
-    console.error('Error reporting traffic light issue:', error);
-    res.status(500).json({ message: 'Error reporting traffic light issue' });
-  }
-});
-
-// API: Update traffic light status
-app.put('/api/traffic-lights/:id', async (req, res) => {
-  try {
-    const { id } = req.params;
-    const { status } = req.body;
-    
-    if (!status) {
-      return res.status(400).json({ message: 'Status is required' });
-    }
-    
-    const result = await db.collection(collections.trafficLights).updateOne(
-      { _id: new ObjectId(id) },
-      { 
-        $set: { 
-          status,
-          updatedAt: new Date()
-        }
-      }
-    );
-    
-    if (result.matchedCount === 0) {
-      return res.status(404).json({ message: 'Traffic light issue not found' });
-    }
-    
-    res.json({ message: 'Traffic light status updated successfully' });
-  } catch (error) {
-    console.error('Error updating traffic light status:', error);
-    res.status(500).json({ message: 'Error updating traffic light status' });
-  }
-});
 
 // Start the server
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(` http://localhost:${PORT}`);
 }); 

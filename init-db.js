@@ -42,21 +42,7 @@ async function initializeDatabase() {
       }
     ];
     
-    // Sample traffic light data
-    const sampleTrafficLights = [
-      {
-        latitude: 40.7142,
-        longitude: -74.0119,
-        status: 'working',
-        lastChecked: new Date()
-      },
-      {
-        latitude: 40.7411,
-        longitude: -73.9897,
-        status: 'maintenance',
-        lastChecked: new Date()
-      }
-    ];
+
     
     // Drop existing collections if they exist
     console.log('Dropping existing collections...');
