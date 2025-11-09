@@ -71,4 +71,5 @@ Use these credentials to test the login functionality:
 
 ## License
 
-Free to use for personal and commercial projects. 
+Free to use for personal and commercial projects. # Garbage-detection-main
+# Garbage-detection-main

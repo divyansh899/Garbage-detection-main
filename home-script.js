@@ -19,6 +19,7 @@ function fetchPotholes() {
     
     // Fetch pothole data from the server
     fetch('/api/potholes')
+<<<<<<< HEAD
         .then(response => {
             if (!response.ok) {
                 return response.json().then(err => {
@@ -27,6 +28,9 @@ function fetchPotholes() {
             }
             return response.json();
         })
+=======
+        .then(response => response.json())
+>>>>>>> 3aa0480b176b0799b9103b83fd0f3e8002eaf170
         .then(potholes => {
             // Reset button
             potholeButton.textContent = originalButtonText;
@@ -41,12 +45,16 @@ function fetchPotholes() {
             potholeButton.disabled = false;
             
             console.error('Error fetching potholes:', error);
+<<<<<<< HEAD
             const errorMessage = error.message || 'Failed to fetch pothole data.';
             if (errorMessage.includes('Database connection error')) {
                 alert('Database connection error!\n\nPlease make sure MongoDB is running.\n\nRun: npm run mongodb:start\n\nOr see MONGODB_SETUP.md for help.');
             } else {
                 alert(errorMessage + '\n\nPlease try again.');
             }
+=======
+            alert('Failed to fetch pothole data. Please try again.');
+>>>>>>> 3aa0480b176b0799b9103b83fd0f3e8002eaf170
         });
 }
 
@@ -224,6 +232,7 @@ function reportPothole() {
                         description
                     })
                 })
+<<<<<<< HEAD
                 .then(response => {
                     if (!response.ok) {
                         return response.json().then(err => {
@@ -232,6 +241,9 @@ function reportPothole() {
                     }
                     return response.json();
                 })
+=======
+                .then(response => response.json())
+>>>>>>> 3aa0480b176b0799b9103b83fd0f3e8002eaf170
                 .then(data => {
                     if (data.success) {
                         alert('Garbage dump reported successfully!');
@@ -243,12 +255,16 @@ function reportPothole() {
                 })
                 .catch(error => {
                     console.error('Error reporting Garbage:', error);
+<<<<<<< HEAD
                     const errorMessage = error.message || 'An error occurred while reporting the Garbage.';
                     if (errorMessage.includes('Database connection error')) {
                         alert('Database connection error!\n\nPlease make sure MongoDB is running.\n\nRun: npm run mongodb:start');
                     } else {
                         alert(errorMessage);
                     }
+=======
+                    alert('An error occurred while reporting the Garbage .');
+>>>>>>> 3aa0480b176b0799b9103b83fd0f3e8002eaf170
                 });
             }
         },
@@ -301,6 +317,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function updateStatsFromDatabase() {
     // Fetch pothole data
     fetch('/api/potholes')
+<<<<<<< HEAD
         .then(response => {
             if (!response.ok) {
                 return response.json().then(err => {
@@ -327,6 +344,21 @@ function updateStatsFromDatabase() {
             console.error('Error fetching stats:', error);
             // Don't show alert for stats, just log the error
             // Stats will show default values if database is unavailable
+=======
+        .then(response => response.json())
+        .then(potholes => {
+            // Update pothole stats
+            const potholeCountElement = document.querySelector('.stat-box:nth-child(1) .stat-number');
+            potholeCountElement.textContent = potholes.length;
+            
+            // Count traffic issues (potholes with high severity)
+            const trafficIssuesElement = document.querySelector('.stat-box:nth-child(2) .stat-number');
+            const trafficIssuesCount = potholes.filter(p => p.severity === 'high').length;
+            trafficIssuesElement.textContent = trafficIssuesCount;
+        })
+        .catch(error => {
+            console.error('Error fetching stats:', error);
+>>>>>>> 3aa0480b176b0799b9103b83fd0f3e8002eaf170
         });
 }
 
