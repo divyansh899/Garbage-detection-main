@@ -1,0 +1,4 @@
+project_id = "jpimdslvibmenbrtaqve"
+
+[functions.classify-garbage]
+verify_jwt = false

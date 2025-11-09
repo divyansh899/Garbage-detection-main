@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clean City App</title>
+    <link rel="stylesheet" href="home-style.css">
+</head>
+<body>
+    <header>
+        <h1>Clean City Assistant</h1>
+        <nav>
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="/ai">AI Classifier</a></li>
+               
+                <li><a href="index.html">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>Welcome to  Clean City  Assistant!</h2>
+            <p>Helping you in Cleaning City Virtually .</p>
+        </section>
+
+        <section class="features">
+            <div class="feature-box">
+                <h3>Garbage Detection</h3>
+                <img src="garbage.webp" alt="garbage "width="150" height="100">
+                <p>Our app detects garbage  on your city  and alerts you before you reach them.</p>
+                <button onclick="alertFeature('pothole')">Try Garbage Detection</button>
+            </div>
+
+
+        
+        </section>
+
+        <section class="stats">
+            <h2>Report Statistics</h2>
+            <div class="stat-container">
+                <div class="stat-box">
+                    <h3>Garbage Dump Reported</h3>
+                    <p class="stat-number">152</p>
+                </div>
+            
+                <div class="stat-box">
+                    <h3>Active Users</h3>
+                    <p class="stat-number">378</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Garbage Cleaning Assistant. All rights reserved.</p>
+    </footer>
+
+    <script src="home-script.js"></script>
+</body>
+</html> 

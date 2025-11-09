@@ -1,0 +1,37 @@
+{
+  "name": "road-safety-assistant",
+  "version": "1.0.0",
+  "description": "A simple road safety app for pothole and traffic light detection",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "classify:server": "./start-classify-server.sh",
+    "classify:install": "pip install -r requirements.txt || python3 -m pip install -r requirements.txt",
+    "mongodb:start": "./start-mongodb.sh",
+    "mongodb:stop": "mongod --shutdown --dbpath ./data/db",
+    "ai:build": "cd ./ai-app && npm ci && npm run build && rm -rf ../ai-dist && cp -R dist ../ai-dist",
+    "ai:devlink": "open http://localhost:3000/ai"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.3",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "mongodb": "^5.9.2"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/divyansh899/road-safety-assistant.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/divyansh899/road-safety-assistant/issues"
+  },
+  "homepage": "https://github.com/divyansh899/road-safety-assistant#readme"
+}
